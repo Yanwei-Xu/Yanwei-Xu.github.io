@@ -1,0 +1,1236 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="content-type" content="text/html; charset=utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"><meta content="yes" name="apple-mobile-web-app-capable"><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"><meta content="telephone=no" name="format-detection"><meta name="description" content=""><title>定积分的应用 | Ywaein</title><link rel="stylesheet" type="text/css" href="/css/style.css?v=1.0.0"><link rel="stylesheet" type="text/css" href="https://unpkg.com/normalize.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/pure-min.css"><link rel="stylesheet" type="text/css" href="https://unpkg.com/purecss/build/grids-responsive-min.css"><link rel="stylesheet" href="https://unpkg.com/font-awesome@4.7.0/css/font-awesome.min.css"><script type="text/javascript" src="https://unpkg.com/jquery/dist/jquery.min.js"></script><link rel="icon" mask="" sizes="any" href="/favicon.ico"><link rel="Shortcut Icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png"><script type="text/javascript" src="https://unpkg.com/clipboard/dist/clipboard.min.js"></script><script type="text/javascript" src="https://unpkg.com/toastr/build/toastr.min.js"></script><link rel="stylesheet" href="https://unpkg.com/toastr/build/toastr.min.css"><div class="darkmode-toggle">🌓</div><script>var prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)');
+var toggle = document.querySelector('.darkmode-toggle');
+var html = document.querySelector('html');
+
+html.dataset.dark = localStorage.dark || prefersDarkMode.matches;
+
+toggle.addEventListener('click', () => {
+localStorage.dark = !(html.dataset.dark == 'true');
+html.dataset.dark = localStorage.dark;
+});</script><meta name="generator" content="Hexo 7.3.0"></head><body><div class="body_container"><div id="header"><div class="site-name"><h1 class="hidden">定积分的应用</h1><a id="logo" href="/.">Ywaein</a><p class="description">记录学习日志</p></div><div id="nav-menu"><a class="current" href="/."><i class="fa fa-home"> 首页</i></a><a href="/archives/"><i class="fa fa-archive"> 归档</i></a><a href="/about/"><i class="fa fa-user"> 关于</i></a><a href="/resources/"><i class="fa fa-folder"> 资源</i></a></div></div><div class="pure-g" id="layout"><div class="pure-u-1 pure-u-md-3-4"><div class="content_container"><div class="post"><h1 class="post-title">定积分的应用</h1><div class="post-meta">2026-12-24<span> | </span><span class="category"><a href="/categories/%E6%95%B0%E5%AD%A6/">数学</a></span></div><div class="clear"><div class="toc-article" id="toc"><div class="toc-title">文章目录</div><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%AE%9A%E7%A7%AF%E5%88%86%E7%9A%84%E5%BA%94%E7%94%A8%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE%E5%90%8C%E6%B5%8E%E9%AB%98%E6%95%B0%E4%B8%8A%E5%86%8C%E7%AC%AC%E5%85%AD%E7%AB%A0-%E5%BC%A0%E5%AE%87%E5%9F%BA%E7%A1%8030%E8%AE%B2"><span class="toc-number">1.</span> <span class="toc-text">定积分的应用｜思维导图（同济高数上册·第六章
+× 张宇基础30讲）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE%E6%80%BB%E8%A7%88"><span class="toc-number">1.1.</span> <span class="toc-text">0. 思维导图总览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%AE%9A%E7%A7%AF%E5%88%86%E7%9A%84%E5%85%83%E7%B4%A0%E6%B3%95%E5%90%8C%E6%B5%8E-1"><span class="toc-number">1.2.</span> <span class="toc-text">一、定积分的元素法（同济 §1）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%AE%E5%85%83%E6%B3%95%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%80%9D%E6%83%B3"><span class="toc-number">1.2.1.</span> <span class="toc-text">1.1 微元法的基本思想</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%83%E7%B4%A0%E6%B3%95%E7%9A%84%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4"><span class="toc-number">1.2.2.</span> <span class="toc-text">1.2 元素法的操作步骤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%BE%AE%E5%85%83"><span class="toc-number">1.2.3.</span> <span class="toc-text">1.3 常见微元</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%AE%9A%E7%A7%AF%E5%88%86%E5%9C%A8%E5%87%A0%E4%BD%95%E5%AD%A6%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8%E5%90%8C%E6%B5%8E-2"><span class="toc-number">1.3.</span> <span class="toc-text">二、定积分在几何学上的应用（同济
+§2）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B3%E9%9D%A2%E5%9B%BE%E5%BD%A2%E7%9A%84%E9%9D%A2%E7%A7%AF"><span class="toc-number">1.3.1.</span> <span class="toc-text">2.1 平面图形的面积</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%9B%B4%E8%A7%92%E5%9D%90%E6%A0%87%E6%83%85%E5%BD%A2"><span class="toc-number">1.3.1.1.</span> <span class="toc-text">（1）直角坐标情形</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E6%96%B9%E7%A8%8B%E6%83%85%E5%BD%A2"><span class="toc-number">1.3.1.2.</span> <span class="toc-text">（2）参数方程情形</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9E%81%E5%9D%90%E6%A0%87%E6%83%85%E5%BD%A2"><span class="toc-number">1.3.1.3.</span> <span class="toc-text">（3）极坐标情形</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%93%E7%A7%AF"><span class="toc-number">1.3.2.</span> <span class="toc-text">2.2 体积</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%97%8B%E8%BD%AC%E4%BD%93%E7%9A%84%E4%BD%93%E7%A7%AF%E5%9C%86%E7%9B%98%E6%B3%95"><span class="toc-number">1.3.2.1.</span> <span class="toc-text">（1）旋转体的体积：圆盘法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9E%AB%E7%89%87%E6%B3%95%E5%9C%86%E7%8E%AF%E6%B3%95"><span class="toc-number">1.3.2.2.</span> <span class="toc-text">（2）垫片法（圆环法）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B9%B3%E8%A1%8C%E6%88%AA%E9%9D%A2%E9%9D%A2%E7%A7%AF%E5%B7%B2%E7%9F%A5%E7%9A%84%E7%AB%8B%E4%BD%93%E4%BD%93%E7%A7%AF"><span class="toc-number">1.3.2.3.</span> <span class="toc-text">（3）平行截面面积已知的立体体积</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%87%A0%E4%BD%95%E4%BD%93%E7%9A%84%E4%BD%93%E7%A7%AF%E5%8F%AF%E4%BD%9C%E4%B8%BA%E6%A3%80%E6%9F%A5"><span class="toc-number">1.3.2.4.</span> <span class="toc-text">（4）常见几何体的体积（可作为检查）</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B3%E9%9D%A2%E6%9B%B2%E7%BA%BF%E7%9A%84%E5%BC%A7%E9%95%BF"><span class="toc-number">1.3.3.</span> <span class="toc-text">2.3 平面曲线的弧长</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E5%AE%9A%E7%A7%AF%E5%88%86%E5%9C%A8%E7%89%A9%E7%90%86%E5%AD%A6%E4%B8%8A%E7%9A%84%E5%BA%94%E7%94%A8%E5%90%8C%E6%B5%8E-3"><span class="toc-number">1.4.</span> <span class="toc-text">三、定积分在物理学上的应用（同济
+§3）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%98%E5%8A%9B%E6%B2%BF%E7%9B%B4%E7%BA%BF%E6%89%80%E5%81%9A%E7%9A%84%E5%8A%9F"><span class="toc-number">1.4.1.</span> <span class="toc-text">3.1 变力沿直线所做的功</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B0%B4%E5%8E%8B%E5%8A%9B"><span class="toc-number">1.4.2.</span> <span class="toc-text">3.2 水压力</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%95%E5%8A%9B"><span class="toc-number">1.4.3.</span> <span class="toc-text">3.3 引力</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%BC%A0%E5%AE%8730%E8%AE%B2%E8%A1%A5%E5%85%85%E8%80%83%E7%A0%94%E4%BA%8C%E7%BA%A7%E7%BB%93%E8%AE%BA%E4%B8%8E%E6%96%B9%E6%B3%95"><span class="toc-number">1.5.</span> <span class="toc-text">四、★
+张宇30讲补充：考研二级结论与方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%AE%E5%85%83%E6%B3%95%E4%B8%8E%E5%9D%90%E6%A0%87%E9%80%89%E6%8B%A9"><span class="toc-number">1.5.1.</span> <span class="toc-text">4.1 微元法与坐标选择</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%93%E7%A7%AF%E4%B8%8E%E9%9D%A2%E7%A7%AF%E8%A1%A5%E5%85%85"><span class="toc-number">1.5.2.</span> <span class="toc-text">4.2 体积与面积补充</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%B1%E5%A3%B3%E6%B3%95"><span class="toc-number">1.5.2.1.</span> <span class="toc-text">（1）柱壳法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BB%95%E4%BB%BB%E6%84%8F%E7%9B%B4%E7%BA%BF%E6%97%8B%E8%BD%AC"><span class="toc-number">1.5.2.2.</span> <span class="toc-text">（2）绕任意直线旋转</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B7%B2%E7%9F%A5%E6%88%AA%E9%9D%A2%E9%9D%A2%E7%A7%AF%E7%9A%84%E4%BD%93%E7%A7%AF%E4%B8%8E%E5%B8%B8%E7%94%A8%E6%88%AA%E9%9D%A2"><span class="toc-number">1.5.2.3.</span> <span class="toc-text">（3）已知截面面积的体积与常用截面</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%A7%E9%95%BF%E4%B8%8E%E6%97%8B%E8%BD%AC%E6%9B%B2%E9%9D%A2%E4%BE%A7%E9%9D%A2%E7%A7%AF"><span class="toc-number">1.5.3.</span> <span class="toc-text">4.3 弧长与旋转曲面侧面积</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%BC%A7%E9%95%BF%E5%85%AC%E5%BC%8F%E6%B1%87%E6%80%BB"><span class="toc-number">1.5.3.1.</span> <span class="toc-text">（1）弧长公式汇总</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%97%8B%E8%BD%AC%E6%9B%B2%E9%9D%A2%E7%9A%84%E4%BE%A7%E9%9D%A2%E7%A7%AF%E6%95%B0%E4%B8%80%E6%95%B0%E4%BA%8C"><span class="toc-number">1.5.3.2.</span> <span class="toc-text">（2）旋转曲面的侧面积（数一&#x2F;数二）</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E5%B9%B3%E5%9D%87%E5%80%BC%E5%BD%A2%E5%BF%83%E4%B8%8E%E5%8F%A4%E9%B2%81%E9%87%91%E5%AE%9A%E7%90%86"><span class="toc-number">1.5.4.</span> <span class="toc-text">4.4
+函数平均值、形心与古鲁金定理</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%E5%B9%B3%E5%9D%87%E5%80%BC"><span class="toc-number">1.5.4.1.</span> <span class="toc-text">（1）函数平均值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B9%B3%E9%9D%A2%E5%9B%BE%E5%BD%A2%E7%9A%84%E5%BD%A2%E5%BF%83"><span class="toc-number">1.5.4.2.</span> <span class="toc-text">（2）平面图形的形心</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%A4%E9%B2%81%E9%87%91%E5%AE%9A%E7%90%86pappusguldinus-%E5%AE%9A%E7%90%86"><span class="toc-number">1.5.4.3.</span> <span class="toc-text">（3）古鲁金定理（Pappus–Guldinus
+定理，★）</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8%E8%A1%A5%E5%85%85"><span class="toc-number">1.5.5.</span> <span class="toc-text">4.5 物理应用补充</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8A%BD%E6%B0%B4%E5%81%9A%E5%8A%9F%E9%AB%98%E9%A2%91"><span class="toc-number">1.5.5.1.</span> <span class="toc-text">（1）抽水做功（★高频）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%98%E5%8A%9B%E5%81%9A%E5%8A%9F%E4%B8%8E%E5%BC%B9%E7%B0%A7"><span class="toc-number">1.5.5.2.</span> <span class="toc-text">（2）变力做功与弹簧</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%9D%99%E6%B0%B4%E5%8E%8B%E5%8A%9B%E4%B8%8E%E5%BC%95%E5%8A%9B%E8%A1%A5%E5%85%85"><span class="toc-number">1.5.5.3.</span> <span class="toc-text">（3）静水压力与引力补充</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%8F%E6%B5%8E%E5%BA%94%E7%94%A8%E6%95%B0%E4%B8%89"><span class="toc-number">1.5.6.</span> <span class="toc-text">4.6 经济应用（数三，★）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%94%B1%E8%BE%B9%E9%99%85%E5%87%BD%E6%95%B0%E6%B1%82%E6%80%BB%E9%87%8F"><span class="toc-number">1.5.6.1.</span> <span class="toc-text">（1）由边际函数求总量</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B6%88%E8%B4%B9%E8%80%85%E5%89%A9%E4%BD%99%E4%B8%8E%E7%94%9F%E4%BA%A7%E8%80%85%E5%89%A9%E4%BD%99"><span class="toc-number">1.5.6.2.</span> <span class="toc-text">（2）消费者剩余与生产者剩余</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BB%8F%E6%B5%8E%E5%BA%94%E7%94%A8%E7%9A%84%E5%85%B6%E4%BB%96%E7%BB%93%E8%AE%BA"><span class="toc-number">1.5.6.3.</span> <span class="toc-text">（3）经济应用的其他结论</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E7%BB%93%E8%AE%BA%E4%B8%8E%E6%98%93%E9%94%99%E7%82%B9"><span class="toc-number">1.5.7.</span> <span class="toc-text">4.7 常用结论与易错点（▲）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%99%84%E5%AE%9A%E7%A7%AF%E5%88%86%E5%BA%94%E7%94%A8%E9%A2%98%E7%9A%84%E8%A7%A3%E9%A2%98%E6%B5%81%E7%A8%8B%E4%B8%8E%E5%A4%8D%E4%B9%A0%E9%A1%BA%E5%BA%8F"><span class="toc-number">1.6.</span> <span class="toc-text">附：定积分应用题的解题流程与复习顺序</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%A3%E9%A2%98%E6%B5%81%E7%A8%8B"><span class="toc-number">1.6.1.</span> <span class="toc-text">1. 解题流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E4%B9%A0%E9%A1%BA%E5%BA%8F%E5%BB%BA%E8%AE%AE"><span class="toc-number">1.6.2.</span> <span class="toc-text">2. 复习顺序建议</span></a></li></ol></li></ol></li></ol></div></div><div class="post-content"><h1 id="定积分的应用思维导图同济高数上册第六章-张宇基础30讲">定积分的应用｜思维导图（同济高数上册·第六章
+× 张宇基础30讲）</h1>
+<blockquote>
+<p><strong>依据</strong>：同济大学《高等数学》上册（第七/八版）第六章“定积分的应用”§1—§3；张宇《考研数学基础30讲》第10讲“一元函数积分学的应用（一）——几何应用”、第12讲“一元函数积分学的应用（三）——物理应用与经济应用”，并参考第9讲“一元函数积分学的计算”。</p>
+<p><strong>标记</strong>：★ 表示张宇30讲补充的二级结论/方法，▲
+表示易错提醒。部分内容为数学一、数学二要求（如弧长、旋转曲面侧面积、形心等），经济应用为数学三要求；图中用“数一/数二”“数三”标注，具体以报考科目大纲为准。</p>
+<p><strong>范围</strong>：同济第六章只含元素法、几何应用、物理应用；经济应用是同济教材之外、张宇30讲第12讲中的数三内容，本图作为补充单列。</p>
+<p><strong>读图方式</strong>：按“一级分支 → 二级分支 →
+知识点”缩进，缩进层级就是思维导图的层级；公式均采用 LaTeX。</p>
+</blockquote>
+<h2 id="思维导图总览">0. 思维导图总览</h2>
+<ul>
+<li><strong>一、定积分的元素法（§1）</strong>：微元法思想、步骤、常见微元</li>
+<li><strong>二、定积分在几何学上的应用（§2）</strong>：平面图形面积、体积、平面曲线弧长</li>
+<li><strong>三、定积分在物理学上的应用（§3）</strong>：变力做功、水压力、引力</li>
+<li><strong>四、★
+张宇30讲补充</strong>：坐标选择、柱壳法/绕任意直线旋转、旋转曲面侧面积、函数平均值、形心、古鲁金定理、抽水做功、经济应用、易错点</li>
+<li><strong>附</strong>：定积分应用题的解题流程与复习顺序</li>
+</ul>
+<hr>
+<h2 id="一定积分的元素法同济-1">一、定积分的元素法（同济 §1）</h2>
+<h3 id="微元法的基本思想">1.1 微元法的基本思想</h3>
+<ul>
+<li><strong>适用对象</strong>：所求量
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+对区间
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+具有可加性，即分成若干小区间后，总量等于各部分之和。</li>
+<li><strong>四个步骤</strong>：
+<ol type="1">
+<li><strong>分割</strong>：把
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+分成小区间；</li>
+<li><strong>近似</strong>：在每个小区间上，用“规则图形”近似代替“不规则部分”；</li>
+<li><strong>求和</strong>：把所有小量相加；</li>
+<li><strong>取极限</strong>：令小区间长度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\to0</annotation></semantics></math>，得到精确值。</li>
+</ol></li>
+<li><strong>微元形式</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>Q</mi><mo>≈</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>Q</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta Q\approx f(x)\,dx,\qquad
+Q=\int_a^b f(x)\,dx.</annotation></semantics></math></li>
+<li><strong>核心</strong>：选择积分变量后，取一个代表性小区间
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo>+</mo><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[x,x+dx]</annotation></semantics></math>，把所求量在该小区间上的部分近似写成
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>Q</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mtext mathvariant="normal">高阶微元</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">dQ=f(x)\,dx+\text{高阶微元}.</annotation></semantics></math>
+取极限后，高阶微元消失，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>Q</mi><mo>=</mo><mo>∫</mo><mi>d</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q=\int dQ</annotation></semantics></math>。</li>
+<li><strong>“以直代曲、以常代变”</strong>：在小范围内把变化的量看成常量、把曲线看成直线，是微元法的本质。</li>
+<li><strong>微元法不是“把
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>
+硬凑出来”</strong>：要先有几何/物理意义，再写出
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">dQ</annotation></semantics></math>。</li>
+<li><strong>精确性</strong>：先近似，再求和，最后取极限；高阶无穷小在极限中不起作用。</li>
+<li><strong>正负与方向</strong>：
+<ul>
+<li>几何量（面积、体积、弧长、侧面积）为正，必要时加绝对值；</li>
+<li>功、位移等物理量有正负，要规定正方向；</li>
+<li>定积分本身有定向性，但实际应用量通常取正。</li>
+</ul></li>
+</ul>
+<h3 id="元素法的操作步骤">1.2 元素法的操作步骤</h3>
+<ol type="1">
+<li><strong>选定积分变量</strong>（<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>）和积分区间；</li>
+<li><strong>画出图形/示意图</strong>，确定边界曲线、交点、高度/深度/半径；</li>
+<li><strong>取微元</strong>：在区间内取一个典型的小区间或小角度，写出
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">dQ</annotation></semantics></math>；</li>
+<li><strong>表示微元</strong>：用已知函数、坐标、几何关系表示
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">dQ</annotation></semantics></math>；</li>
+<li><strong>积分</strong>：确定上下限，计算
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo>∫</mo><mi>d</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\int dQ</annotation></semantics></math>；</li>
+<li><strong>检查</strong>：量纲、正负、对称性、分段点、是否漏项。</li>
+</ol>
+<ul>
+<li><strong>积分变量选择原则</strong>：
+<ul>
+<li>使边界曲线表达简单；</li>
+<li>使积分限容易确定；</li>
+<li>使分段尽量少；</li>
+<li>面积既可用竖直条也可用水平条；体积既可用圆盘/垫片也可用柱壳；</li>
+<li>旋转体绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴优先用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>，绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴可考虑
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dy</annotation></semantics></math>
+或柱壳法；</li>
+<li>含参数时保留参数。</li>
+</ul></li>
+<li><strong>常见分段</strong>：
+<ul>
+<li>两曲线交点处；</li>
+<li>被积函数变号处；</li>
+<li>瑕点/奇点；</li>
+<li>几何体形状改变处；</li>
+<li>旋转轴与区域相交处。</li>
+</ul></li>
+</ul>
+<h3 id="常见微元">1.3 常见微元</h3>
+<ul>
+<li><strong>面积微元</strong>：
+<ul>
+<li>竖直条：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dA=|f(x)-g(x)|\,dx</annotation></semantics></math>；</li>
+<li>水平条：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>x</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>x</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dA=|x_R(y)-x_L(y)|\,dy</annotation></semantics></math>。</li>
+</ul></li>
+<li><strong>体积微元</strong>（绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>V</mi><mo>=</mo><mi>π</mi><msup><mi>y</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">dV=\pi y^2\,dx.</annotation></semantics></math></li>
+<li><strong>垫片微元</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>V</mi><mo>=</mo><mi>π</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">dV=\pi(R^2-r^2)\,dx.</annotation></semantics></math></li>
+<li><strong>柱壳微元</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>x</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mtext mathvariant="normal">绕 </mtext><mspace width="0.333em"></mspace></mrow><mi>y</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> 轴</mtext></mrow><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">dV=2\pi x f(x)\,dx\quad(\text{绕 }y\text{ 轴}).</annotation></semantics></math></li>
+<li><strong>弧长微元</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">ds=\sqrt{1+(y&#39;)^2}\,dx,</annotation></semantics></math>
+参数式
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">ds=\sqrt{(x&#39;)^2+(y&#39;)^2}\,dt,</annotation></semantics></math>
+极坐标
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">ds=\sqrt{r^2+(r&#39;)^2}\,d\theta.</annotation></semantics></math></li>
+<li><strong>功微元</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>W</mi><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">dW=F(x)\,dx.</annotation></semantics></math></li>
+<li><strong>静水压力微元</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="0.167em"></mspace><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">dF=\rho g h\,dA=\rho g h\,w(h)\,dh.</annotation></semantics></math></li>
+<li><strong>引力微元</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mi>G</mi><mfrac><mrow><mi>m</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>m</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">dF=G\frac{m\,dm}{r^2}.</annotation></semantics></math></li>
+<li><strong>经济增量微元</strong>（数三）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>C</mi><mo>=</mo><msup><mi>C</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>Q</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><mi>R</mi><mo>=</mo><msup><mi>R</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>Q</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>d</mi><mi>L</mi><mo>=</mo><msup><mi>L</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>Q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">dC=C&#39;(Q)\,dQ,\quad dR=R&#39;(Q)\,dQ,\quad dL=L&#39;(Q)\,dQ.</annotation></semantics></math></li>
+</ul>
+<hr>
+<h2 id="二定积分在几何学上的应用同济-2">二、定积分在几何学上的应用（同济
+§2）</h2>
+<h3 id="平面图形的面积">2.1 平面图形的面积</h3>
+<h4 id="直角坐标情形">（1）直角坐标情形</h4>
+<ul>
+<li><strong>上下边界</strong>：若区域 D 由
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a\le x\le b,\quad g(x)\le y\le f(x)</annotation></semantics></math>
+给出，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A=\int_a^b[f(x)-g(x)]\,dx,</annotation></semantics></math>
+其中
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)\ge g(x)</annotation></semantics></math>。</li>
+<li><strong>一般形式</strong>：若两条曲线交叉，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A=\int_a^b|f(x)-g(x)|\,dx,</annotation></semantics></math>
+并在交点处分段。</li>
+<li><strong>曲边梯形</strong>：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x)\ge0</annotation></semantics></math>
+时，
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\int_a^b f(x)\,dx.</annotation></semantics></math></li>
+<li><strong>左右边界（对
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+积分）</strong>：若区域由
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>d</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>x</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>x</mi><mo>≤</mo><msub><mi>x</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c\le y\le d,\quad x_L(y)\le x\le x_R(y)</annotation></semantics></math>
+给出，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>c</mi><mi>d</mi></msubsup><mo stretchy="false" form="prefix">[</mo><msub><mi>x</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>x</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\int_c^d[x_R(y)-x_L(y)]\,dy.</annotation></semantics></math></li>
+<li><strong>选择原则</strong>：
+<ul>
+<li>竖直条：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dA=[f(x)-g(x)]dx</annotation></semantics></math>；</li>
+<li>水平条：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>x</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>x</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dA=[x_R(y)-x_L(y)]dy</annotation></semantics></math>；</li>
+<li>选择使边界表达简单、分段少的方向。</li>
+</ul></li>
+<li><strong>技巧</strong>：
+<ul>
+<li>利用对称性：若区域关于
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴对称，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn><msub><mi>A</mi><mtext mathvariant="normal">右</mtext></msub></mrow><annotation encoding="application/x-tex">A=2A_{\text{右}}</annotation></semantics></math>；关于
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴对称，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn><msub><mi>A</mi><mtext mathvariant="normal">上</mtext></msub></mrow><annotation encoding="application/x-tex">A=2A_{\text{上}}</annotation></semantics></math>；</li>
+<li>若区域由
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴与曲线围成且曲线在下方，面积为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mo>∫</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\left|\int f(x)dx\right|</annotation></semantics></math>，或先分段；</li>
+<li>求出交点后再定积分限；</li>
+<li>图形有“空洞”时，用“外面积 − 内面积”或上下边界差。</li>
+</ul></li>
+<li>▲
+几何面积必须非负；不能直接把“曲线下的有向积分”当作面积，变号时要分段加绝对值。</li>
+</ul>
+<h4 id="参数方程情形">（2）参数方程情形</h4>
+<ul>
+<li>设曲线
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x=x(t),\qquad y=y(t),\qquad \alpha\le t\le\beta.</annotation></semantics></math></li>
+<li><strong>曲边梯形面积</strong>（曲线与
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴之间）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A=\int_\alpha^\beta y(t)x&#39;(t)\,dt,</annotation></semantics></math>
+取绝对值或在
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y&gt;0</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>x</mi><mo>′</mo></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&#39;&gt;0</annotation></semantics></math>
+时直接使用；若
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+变号，要分段加绝对值。</li>
+<li><strong>封闭曲线围成的面积</strong>：若曲线为简单闭曲线，按正方向一周，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>∮</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>−</mo><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>y</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\frac12\oint(x\,dy-y\,dx)
+=\frac12\int_\alpha^\beta\big[x(t)y&#39;(t)-y(t)x&#39;(t)\big]\,dt.</annotation></semantics></math>
+若方向相反，结果取负，面积取绝对值。</li>
+<li><strong>椭圆面积</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><mi>b</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn><mi>π</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">x=a\cos t,\quad y=b\sin t,\quad 0\le t\le2\pi,</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mi>a</mi><mi>b</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>π</mi><mi>a</mi><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\frac12\int_0^{2\pi}ab\,dt=\pi ab.</annotation></semantics></math></li>
+<li><strong>注意</strong>：
+<ul>
+<li>参数式面积公式本质是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo>∫</mo><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int y\,dx</annotation></semantics></math>
+或格林公式的二维形式；</li>
+<li>必须选对参数区间，使曲线按所需方向走一周；</li>
+<li>曲线自交或重复走时，要按实际边界分段；</li>
+<li>面积取绝对值。</li>
+</ul></li>
+<li>▲ 不要漏掉
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>x</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">x&#39;(t)\,dt</annotation></semantics></math>；不要漏掉封闭曲线的
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>。</li>
+</ul>
+<h4 id="极坐标情形">（3）极坐标情形</h4>
+<ul>
+<li>曲线
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>r</mi><mo>=</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r=r(\theta)</annotation></semantics></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>α</mi><mo>≤</mo><mi>θ</mi><mo>≤</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\le\theta\le\beta</annotation></semantics></math>，与两条射线
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>α</mi><mo>,</mo><mi>θ</mi><mo>=</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\theta=\alpha,\theta=\beta</annotation></semantics></math>
+围成的曲边扇形面积：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\frac12\int_\alpha^\beta r^2(\theta)\,d\theta.</annotation></semantics></math></li>
+<li><strong>两曲线之间</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msubsup><mi>r</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mi>r</mi><mn>1</mn><mn>2</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A=\frac12\int_\alpha^\beta\big[r_2^2(\theta)-r_1^2(\theta)\big]\,d\theta,</annotation></semantics></math>
+其中
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>r</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>r</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_2(\theta)\ge r_1(\theta)\ge0</annotation></semantics></math>。</li>
+<li><strong>面积微元</strong>：小区间对应的小扇形面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">dA=\frac12r^2(\theta)\,d\theta.</annotation></semantics></math></li>
+<li><strong>确定积分限</strong>：求射线边界或两曲线交点对应的极角。</li>
+<li><strong>对称性</strong>：若图形关于极轴对称，可先算上半部分再乘
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>；关于极点对称也可类似处理。</li>
+<li><strong>注意</strong>：
+<ul>
+<li>极坐标面积不是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo>∫</mo><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">\int r\,d\theta</annotation></semantics></math>，必须有
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>
+和
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>r</mi><mn>2</mn></msup><annotation encoding="application/x-tex">r^2</annotation></semantics></math>；</li>
+<li>若
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r(\theta)&lt;0</annotation></semantics></math>，需结合图形判断；通常用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>r</mi><mn>2</mn></msup><annotation encoding="application/x-tex">r^2</annotation></semantics></math>
+或取绝对值；</li>
+<li>曲线有多个环、多个交点时要分段；</li>
+<li>两曲线之间有空洞时，用外减内。</li>
+</ul></li>
+<li>▲
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+与
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+的关系要先画图，积分限不能想当然。</li>
+<li><strong>常见图形面积</strong>：圆
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>r</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">r=R</annotation></semantics></math>
+在
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>≤</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0\le\theta\le2\pi</annotation></semantics></math>
+上面积为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\pi R^2</annotation></semantics></math>；心形线等要按实际角度范围分段。</li>
+</ul>
+<h3 id="体积">2.2 体积</h3>
+<h4 id="旋转体的体积圆盘法">（1）旋转体的体积：圆盘法</h4>
+<ul>
+<li><strong>绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴</strong>：区域
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a\le x\le b,\quad 0\le y\le f(x)</annotation></semantics></math>
+绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴旋转，体积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>x</mi></msub><mo>=</mo><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msup><mi>f</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V_x=\pi\int_a^b f^2(x)\,dx.</annotation></semantics></math></li>
+<li><strong>绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴</strong>：若
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>d</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c\le y\le d,\quad 0\le x\le g(y)</annotation></semantics></math>
+绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴旋转，体积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>y</mi></msub><mo>=</mo><mi>π</mi><msubsup><mo>∫</mo><mi>c</mi><mi>d</mi></msubsup><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V_y=\pi\int_c^d g^2(y)\,dy.</annotation></semantics></math></li>
+<li><strong>几何意义</strong>：每个
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+处截得半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>
+的圆盘，面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>π</mi><msup><mi>f</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pi f^2(x)</annotation></semantics></math>，厚度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>。</li>
+<li><strong>注意</strong>：
+<ul>
+<li>圆盘法要求旋转轴是区域的边界，截面为实心圆；</li>
+<li>半径是“到旋转轴的距离”；</li>
+<li>若区域不在轴的上方，半径应取绝对值或先分段。</li>
+</ul></li>
+</ul>
+<h4 id="垫片法圆环法">（2）垫片法（圆环法）</h4>
+<ul>
+<li>区域位于两曲线之间：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">0\le g(x)\le f(x),\quad a\le x\le b,</annotation></semantics></math>
+绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴旋转，体积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>x</mi></msub><mo>=</mo><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msup><mi>f</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V_x=\pi\int_a^b\big[f^2(x)-g^2(x)\big]\,dx.</annotation></semantics></math></li>
+<li><strong>外半径</strong>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>R</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R=f(x)</annotation></semantics></math>，<strong>内半径</strong>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>r</mi><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r=g(x)</annotation></semantics></math>。</li>
+<li>绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴时，若表示为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>x</mi><mi>R</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>x</mi><mi>L</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_R(y)\ge x_L(y)\ge0</annotation></semantics></math>，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>y</mi></msub><mo>=</mo><mi>π</mi><msubsup><mo>∫</mo><mi>c</mi><mi>d</mi></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msubsup><mi>x</mi><mi>R</mi><mn>2</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msubsup><mi>x</mi><mi>L</mi><mn>2</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V_y=\pi\int_c^d\big[x_R^2(y)-x_L^2(y)\big]\,dy.</annotation></semantics></math></li>
+<li><strong>注意</strong>：
+<ul>
+<li>两曲线交叉时要分段；</li>
+<li>若区域跨过旋转轴，旋转体会重叠，不能直接套“外减内”；</li>
+<li>半径要用非负距离。</li>
+</ul></li>
+<li>▲ 不要把“面积差”直接当成“体积差”；体积差是半径平方差。</li>
+</ul>
+<h4 id="平行截面面积已知的立体体积">（3）平行截面面积已知的立体体积</h4>
+<ul>
+<li>若立体垂直于
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴的截面面积已知为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math>，且
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le x\le b</annotation></semantics></math>，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\int_a^b A(x)\,dx.</annotation></semantics></math></li>
+<li>若垂直于
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴的截面面积为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(y)</annotation></semantics></math>，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><msubsup><mo>∫</mo><mi>c</mi><mi>d</mi></msubsup><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\int_c^d A(y)\,dy.</annotation></semantics></math></li>
+<li><strong>步骤</strong>：
+<ol type="1">
+<li>选坐标轴（通常沿“切片方向”）；</li>
+<li>写出位置
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+处的截面形状；</li>
+<li>求截面面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math>；</li>
+<li>积分。</li>
+</ol></li>
+<li><strong>常见截面面积</strong>：
+<ul>
+<li>圆：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=\pi r^2</annotation></semantics></math>；</li>
+<li>正方形：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=s^2</annotation></semantics></math>；</li>
+<li>等边三角形：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><msqrt><mn>3</mn></msqrt><mn>4</mn></mfrac></mstyle><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=\dfrac{\sqrt3}{4}s^2</annotation></semantics></math>；</li>
+<li>半圆：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>8</mn></mfrac></mstyle><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=\dfrac{\pi}{8}s^2</annotation></semantics></math>（<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+为直径时）或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\dfrac{\pi}{2}s^2</annotation></semantics></math>（<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+为半径时，注意定义）；</li>
+<li>直角三角形：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">A=\dfrac12ab</annotation></semantics></math>。</li>
+</ul></li>
+<li><strong>注意</strong>：
+<ul>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math>
+是截面面积，不是表面积；</li>
+<li>截面必须垂直于所选轴；</li>
+<li>若截面形状随
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+改变，要写清
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s(x)</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(x)</annotation></semantics></math>
+等；</li>
+<li>与旋转体体积公式不同：旋转体截面为圆/圆环。</li>
+</ul></li>
+<li>▲ 不要把“已知截面面积”误写成“已知周长”。</li>
+</ul>
+<h4 id="常见几何体的体积可作为检查">（4）常见几何体的体积（可作为检查）</h4>
+<ul>
+<li>球（半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>R</mi><mn>3</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\frac43\pi R^3.</annotation></semantics></math></li>
+<li>圆锥（底半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>、高
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\frac13\pi R^2h.</annotation></semantics></math></li>
+<li>圆柱（底半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>、高
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\pi R^2h.</annotation></semantics></math></li>
+<li>椭球（半轴
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><mi>a</mi><mi>b</mi><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\frac43\pi abc.</annotation></semantics></math></li>
+<li><strong>用法</strong>：计算后可用这些结果估算/检验。</li>
+</ul>
+<h3 id="平面曲线的弧长">2.3 平面曲线的弧长</h3>
+<ul>
+<li><strong>弧微分</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">ds=\sqrt{dx^2+dy^2}.</annotation></semantics></math></li>
+<li><strong>直角坐标</strong>：
+<ul>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le x\le b</annotation></semantics></math>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s=\int_a^b\sqrt{1+(y&#39;)^2}\,dx.</annotation></semantics></math></li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=g(y)</annotation></semantics></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>c</mi><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">c\le y\le d</annotation></semantics></math>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mi>c</mi><mi>d</mi></msubsup><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s=\int_c^d\sqrt{1+(x&#39;)^2}\,dy.</annotation></semantics></math></li>
+</ul></li>
+<li><strong>参数方程</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>α</mi><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>β</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">x=x(t),\quad y=y(t),\quad \alpha\le t\le\beta,</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s=\int_\alpha^\beta\sqrt{(x&#39;)^2+(y&#39;)^2}\,dt.</annotation></semantics></math></li>
+<li><strong>极坐标</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>α</mi><mo>≤</mo><mi>θ</mi><mo>≤</mo><mi>β</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">r=r(\theta),\quad \alpha\le\theta\le\beta,</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s=\int_\alpha^\beta\sqrt{r^2+(r&#39;)^2}\,d\theta.</annotation></semantics></math></li>
+<li><strong>步骤</strong>：
+<ol type="1">
+<li>确定曲线表达式和参数范围；</li>
+<li>求导；</li>
+<li>代入弧长公式；</li>
+<li>积分；</li>
+<li>检查参数范围是否对应一整段弧。</li>
+</ol></li>
+<li><strong>注意</strong>：
+<ul>
+<li>曲线要分段光滑；有尖点、折点要分段；</li>
+<li>参数范围要对应“一段弧”，不要把整条曲线重复计算；</li>
+<li>弧长公式中是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math>，不是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>
+或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">d\theta</annotation></semantics></math>；</li>
+<li>参数式中的
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>x</mi><mo>′</mo></msup><msup><mi></mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mi></mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x&#39;^2+y&#39;^2</annotation></semantics></math>
+不要写成
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mo>′</mo></msup><mo>+</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x&#39;+y&#39;)^2</annotation></semantics></math>；</li>
+<li>极坐标中不要漏掉
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>r</mi><mn>2</mn></msup><annotation encoding="application/x-tex">r^2</annotation></semantics></math>
+项。</li>
+</ul></li>
+<li>▲ 极坐标弧长公式是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{r^2+(r&#39;)^2}</annotation></semantics></math>，不是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{1+(r&#39;)^2}</annotation></semantics></math>。</li>
+<li><strong>常见结果</strong>：
+<ul>
+<li>圆
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>r</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">r=R</annotation></semantics></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>≤</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0\le\theta\le2\pi</annotation></semantics></math>：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">s=2\pi R</annotation></semantics></math>；</li>
+<li>摆线一拱的弧长为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>8</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">8a</annotation></semantics></math>（可作为检验）。</li>
+</ul></li>
+</ul>
+<hr>
+<h2 id="三定积分在物理学上的应用同济-3">三、定积分在物理学上的应用（同济
+§3）</h2>
+<h3 id="变力沿直线所做的功">3.1 变力沿直线所做的功</h3>
+<ul>
+<li><strong>公式</strong>：若物体在力
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)</annotation></semantics></math>
+作用下沿
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴从
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+移到
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>，且力与位移同向，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">W=\int_a^b F(x)\,dx.</annotation></semantics></math></li>
+<li><strong>微元</strong>：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>W</mi><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dW=F(x)\,dx</annotation></semantics></math>。</li>
+<li><strong>常见情形</strong>：
+<ul>
+<li>恒力：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>W</mi><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W=F(b-a)</annotation></semantics></math>；</li>
+<li>弹簧：胡克定律
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo>=</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">F=kx</annotation></semantics></math>，拉伸
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math>
+的功
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msubsup><mi>x</mi><mn>0</mn><mn>2</mn></msubsup><mo>;</mo></mrow><annotation encoding="application/x-tex">W=\frac12kx_0^2;</annotation></semantics></math></li>
+<li>从
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>
+拉到
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">W=\frac12k(x_2^2-x_1^2).</annotation></semantics></math></li>
+<li>若力随位置变化，先写
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)</annotation></semantics></math>
+再积分；</li>
+<li>若力方向与位移相反，功为负；实际“克服某力做功”通常取正。</li>
+</ul></li>
+<li><strong>注意</strong>：
+<ul>
+<li>先明确坐标原点和正方向；</li>
+<li>力
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)</annotation></semantics></math>
+是沿运动方向的<strong>分力</strong>；</li>
+<li>位移与力方向不一定相同，必要时取分量；</li>
+<li>变力做功是“力 × 微位移”的累加。</li>
+</ul></li>
+<li>▲ 不能把变力直接当成恒力
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(b-a)</annotation></semantics></math>；若
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+为变力，必须积分。</li>
+</ul>
+<h3 id="水压力">3.2 水压力</h3>
+<ul>
+<li><strong>静水压强</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p=\rho gh,</annotation></semantics></math>
+其中
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+为深度（到水面的竖直距离），<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+为液体密度，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+为重力加速度。</li>
+<li><strong>垂直平板</strong>：
+<ul>
+<li>设水面为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h=0</annotation></semantics></math>，平板深度从
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>h</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">h=a</annotation></semantics></math>
+到
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>h</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">h=b</annotation></semantics></math>；</li>
+<li>在深度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+处取水平窄条，宽度为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(h)</annotation></semantics></math>，厚度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">dh</annotation></semantics></math>，面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">dA=w(h)\,dh</annotation></semantics></math>；</li>
+<li>压力微元
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mi>p</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="0.167em"></mspace><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>h</mi><mo>;</mo></mrow><annotation encoding="application/x-tex">dF=p\,dA=\rho gh\,w(h)\,dh;</annotation></semantics></math></li>
+<li>总压力
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>h</mi><mspace width="0.167em"></mspace><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">F=\rho g\int_a^b h\,w(h)\,dh.</annotation></semantics></math></li>
+</ul></li>
+<li><strong>若平板两侧都受水压</strong>：两侧可能抵消，按题目要求取单侧或合力。</li>
+<li><strong>若平板倾斜</strong>：用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">dA</annotation></semantics></math>
+和该处的竖直深度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>；总压力的大小为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mo>∫</mo><mi>p</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>=</mo><mo>∫</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">F=\int p\,dA=\int \rho gh\,dA,</annotation></semantics></math>
+方向垂直于板面；若要求水平/竖直分力，再分解。</li>
+<li><strong>注意</strong>：
+<ul>
+<li>深度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+是从水面竖直向下量，不是沿斜板量；</li>
+<li>宽度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(h)</annotation></semantics></math>
+是深度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+处的水平宽度；</li>
+<li>若要计算“水对闸门的压力”，通常只需总压力大小；</li>
+<li>若闸门部分浸没，只对浸没部分积分；</li>
+<li>液体密度、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+的单位要统一。</li>
+</ul></li>
+<li>▲
+不要把“深度”与“斜边长度”混用；不要把“压强”直接当“压力”，要乘面积。</li>
+</ul>
+<h3 id="引力">3.3 引力</h3>
+<ul>
+<li><strong>万有引力定律</strong>：两个质点质量
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">m_1,m_2</annotation></semantics></math>，距离
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>，引力大小
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mi>G</mi><mfrac><mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>m</mi><mn>2</mn></msub></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">F=G\frac{m_1m_2}{r^2}.</annotation></semantics></math></li>
+<li><strong>微元法</strong>：对连续体取质量微元
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">dm</annotation></semantics></math>，与点质量
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+之间的引力微元
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mi>G</mi><mfrac><mrow><mi>m</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>m</mi></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">dF=G\frac{m\,dm}{r^2}.</annotation></semantics></math></li>
+<li><strong>细杆与质点（共线）</strong>：
+<ul>
+<li>设细杆长
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>、质量
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>，线密度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>M</mi><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\lambda=M/L</annotation></semantics></math>；</li>
+<li>杆在
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴上从
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x=a</annotation></semantics></math>
+到
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">x=a+L</annotation></semantics></math>，质点
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+在原点；</li>
+<li>取微元
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>m</mi><mo>=</mo><mi>λ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dm=\lambda\,dx</annotation></semantics></math>，距离为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>；</li>
+<li>引力
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mrow><mi>a</mi><mo>+</mo><mi>L</mi></mrow></msubsup><mi>G</mi><mfrac><mrow><mi>m</mi><mi>λ</mi></mrow><msup><mi>x</mi><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>G</mi><mi>m</mi><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mi>a</mi><mo>+</mo><mi>L</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>G</mi><mi>m</mi><mi>M</mi></mrow><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">F=\int_a^{a+L}G\frac{m\lambda}{x^2}\,dx
+=Gm\lambda\left(\frac1a-\frac1{a+L}\right)
+=\frac{GmM}{a(a+L)}.</annotation></semantics></math></li>
+</ul></li>
+<li><strong>注意</strong>：
+<ul>
+<li>若质点不在杆的延长线上，引力方向随微元变化，应先分解、再积分；利用对称性；</li>
+<li>共线时引力方向相同，可直接标量积分；</li>
+<li>若求引力势能，另用势能公式（本章一般只求引力）。</li>
+<li>质量微元
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>m</mi><mo>=</mo><mi>λ</mi><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dm=\lambda dx</annotation></semantics></math>；</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+为引力常量。</li>
+</ul></li>
+<li>▲ 引力是矢量；不能在有角度的情况下直接把
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">dF</annotation></semantics></math>
+的大小相加。</li>
+<li><strong>常见模型</strong>：质点与细杆、质点与圆弧、质点与圆环等；核心都是“取质量微元
+→ 写距离 → 分解/对称 → 积分”。</li>
+</ul>
+<hr>
+<h2 id="四-张宇30讲补充考研二级结论与方法">四、★
+张宇30讲补充：考研二级结论与方法</h2>
+<blockquote>
+<p>以下以张宇《考研数学基础30讲》第10讲“几何应用”、第12讲“物理应用与经济应用”为主线，结合第9讲的计算方法整理。★
+为30讲常见结论/方法，部分为拓展；▲ 为易错提醒。</p>
+</blockquote>
+<h3 id="微元法与坐标选择">4.1 微元法与坐标选择</h3>
+<ul>
+<li><strong>微元法三步</strong>：
+<ol type="1">
+<li>选积分变量（<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>）和积分限；</li>
+<li>取微元，写
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">dQ</annotation></semantics></math>；</li>
+<li>积分。</li>
+</ol></li>
+<li><strong>选坐标的原则</strong>：
+<ul>
+<li>边界表达简单；</li>
+<li>积分限简单；</li>
+<li>分段少；</li>
+<li>旋转体：绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴优先用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>，绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴可考虑
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dy</annotation></semantics></math>
+或柱壳法；</li>
+<li>极坐标适合“扇形/圆/心形线/玫瑰线”；</li>
+<li>参数方程适合“圆、椭圆、摆线、星形线”；</li>
+<li>面积可用竖直条或水平条，体积可用圆盘、垫片或柱壳。</li>
+</ul></li>
+<li><strong>反函数的使用</strong>：若
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math>
+的反函数
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=g(y)</annotation></semantics></math>
+更简单，则改用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dy</annotation></semantics></math>
+积分；若旋转轴为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴，也常改用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=g(y)</annotation></semantics></math>。</li>
+<li><strong>对称性</strong>：
+<ul>
+<li>关于
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴对称可只算一半再加倍；</li>
+<li>关于原点对称可只算一半；</li>
+<li>利用奇偶性简化；</li>
+<li>旋转体关于旋转轴对称可用对称性。</li>
+</ul></li>
+<li><strong>常见换元</strong>：
+<ul>
+<li>平移：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x=u+a</annotation></semantics></math>；</li>
+<li>比例：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">x=au</annotation></semantics></math>；</li>
+<li>极坐标：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>r</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>y</mi><mo>=</mo><mi>r</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">x=r\cos\theta,\ y=r\sin\theta</annotation></semantics></math>；</li>
+<li>参数化：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>t</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>y</mi><mo>=</mo><mi>b</mi><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">x=a\cos t,\ y=b\sin t</annotation></semantics></math>。</li>
+</ul></li>
+<li>▲
+不要只凭“公式看起来像”就套用；要先确认边界、积分区间、半径/高度。</li>
+</ul>
+<h3 id="体积与面积补充">4.2 体积与面积补充</h3>
+<h4 id="柱壳法">（1）柱壳法</h4>
+<ul>
+<li><strong>绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴</strong>：若区域
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">a\le x\le b,\quad 0\le y\le f(x),</annotation></semantics></math>
+且
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">0\le a&lt;b</annotation></semantics></math>，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>y</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>x</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V_y=2\pi\int_a^b x f(x)\,dx.</annotation></semantics></math></li>
+<li><strong>两曲线之间</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>y</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>x</mi><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V_y=2\pi\int_a^b x[f(x)-g(x)]\,dx,</annotation></semantics></math>
+其中
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x)\ge g(x)\ge0</annotation></semantics></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math>。</li>
+<li><strong>绕任意竖直线
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x=c</annotation></semantics></math></strong>（区域在直线一侧）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>c</mi><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V=2\pi\int_a^b|x-c|\,[f(x)-g(x)]\,dx.</annotation></semantics></math></li>
+<li><strong>柱壳微元</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">半径</mtext><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">高度</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">半径</mtext><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">dV=2\pi(\text{半径})(\text{高度})\,d(\text{半径}).</annotation></semantics></math></li>
+<li><strong>适用</strong>：绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴、被积函数以
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math>
+给出、用圆盘法需要解反函数时。</li>
+<li><strong>注意</strong>：
+<ul>
+<li>半径是到旋转轴的距离，不是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+本身；</li>
+<li>高度是上下曲线之差；</li>
+<li>若区域跨过旋转轴，要分段并注意半径非负；</li>
+<li>若用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+的负半轴，半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math>。</li>
+</ul></li>
+<li>▲ 柱壳法是“半径 × 高度 × 厚度”，不要漏
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>。</li>
+</ul>
+<h4 id="绕任意直线旋转">（2）绕任意直线旋转</h4>
+<ul>
+<li><strong>通用思路</strong>：
+<ul>
+<li>把旋转轴平移到坐标轴上（或直接用“到轴的距离”作半径）；</li>
+<li>用圆盘/垫片/柱壳法；</li>
+<li>半径 = 微元到旋转轴的垂直距离；</li>
+<li>厚度 = 沿轴方向的微元。</li>
+</ul></li>
+<li><strong>绕水平线
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y=c</annotation></semantics></math></strong>：设区域在轴同侧，取外半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R(x)</annotation></semantics></math>、内半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(x)</annotation></semantics></math>（均为非负距离），则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\pi\int_a^b\big[R^2(x)-r^2(x)\big]\,dx.</annotation></semantics></math>
+若轴在区域下方（<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>c</mi><mo>≤</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c\le g(x)\le f(x)</annotation></semantics></math>），取
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>R</mi><mo>=</mo><mi>f</mi><mo>−</mo><mi>c</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>r</mi><mo>=</mo><mi>g</mi><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">R=f-c,\ r=g-c</annotation></semantics></math>；若轴在区域上方（<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>c</mi><mo>≥</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c\ge f(x)\ge g(x)</annotation></semantics></math>），取
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>R</mi><mo>=</mo><mi>c</mi><mo>−</mo><mi>g</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>r</mi><mo>=</mo><mi>c</mi><mo>−</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">R=c-g,\ r=c-f</annotation></semantics></math>。若轴穿过区域，应按实际距离分段。</li>
+<li><strong>绕竖直线
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x=c</annotation></semantics></math></strong>：可用柱壳法
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>c</mi><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">V=2\pi\int_a^b|x-c|\,[f(x)-g(x)]\,dx</annotation></semantics></math>
+（区域在轴同侧，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>f</mi><mo>≥</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f\ge g</annotation></semantics></math>）。</li>
+<li><strong>绕斜线</strong>：用“点/微元到直线的距离”作半径，通常需要坐标旋转或直接建立微元；考试中先画图，选最方便的元。</li>
+<li>▲
+不是所有“绕直线”都能直接套圆盘公式；轴穿过区域时旋转体会重叠，要拆分。</li>
+</ul>
+<h4 id="已知截面面积的体积与常用截面">（3）已知截面面积的体积与常用截面</h4>
+<ul>
+<li>公式：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V=\int_a^b A(x)\,dx.</annotation></semantics></math></li>
+<li><strong>常见截面面积</strong>：
+<ul>
+<li>正方形：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=s^2</annotation></semantics></math>；</li>
+<li>等边三角形：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><msqrt><mn>3</mn></msqrt><mn>4</mn></mfrac></mstyle><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=\dfrac{\sqrt3}{4}s^2</annotation></semantics></math>；</li>
+<li>圆：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=\pi r^2</annotation></semantics></math>；</li>
+<li>半圆：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>8</mn></mfrac></mstyle><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=\dfrac{\pi}{8}s^2</annotation></semantics></math>（<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+为直径）或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mstyle displaystyle="true"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\dfrac{\pi}{2}s^2</annotation></semantics></math>（<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+为半径时；定义要统一）；</li>
+<li>直角三角形：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">A=\dfrac12ab</annotation></semantics></math>。</li>
+</ul></li>
+<li><strong>Cavalieri
+原理</strong>：若两个立体在同一高度处的截面面积相等，则体积相等。</li>
+<li><strong>注意</strong>：
+<ul>
+<li>截面必须垂直于积分轴；</li>
+<li>截面的“底”可能是原图形的弦，要先写弦长；</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math>
+是面积，不是周长；</li>
+<li>不是旋转体时，不要用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>π</mi><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\pi y^2</annotation></semantics></math>。</li>
+</ul></li>
+<li>▲ 遇到“截面是等边三角形/半圆”时，先画截面，再写
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math>，不要套错公式。</li>
+</ul>
+<h3 id="弧长与旋转曲面侧面积">4.3 弧长与旋转曲面侧面积</h3>
+<h4 id="弧长公式汇总">（1）弧长公式汇总</h4>
+<ul>
+<li><strong>直角坐标</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s=\int_a^b\sqrt{1+(y&#39;)^2}\,dx.</annotation></semantics></math></li>
+<li><strong>参数方程</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s=\int_\alpha^\beta\sqrt{(x&#39;)^2+(y&#39;)^2}\,dt.</annotation></semantics></math></li>
+<li><strong>极坐标</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s=\int_\alpha^\beta\sqrt{r^2+(r&#39;)^2}\,d\theta.</annotation></semantics></math></li>
+<li><strong>记忆</strong>：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math>
+是“直角三角形斜边”：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mi>y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">ds=\sqrt{(dx)^2+(dy)^2}.</annotation></semantics></math></li>
+<li><strong>注意</strong>：
+<ul>
+<li>参数式不要写成
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{1+(y&#39;)^2}</annotation></semantics></math>；</li>
+<li>极坐标不要漏
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi>r</mi><mn>2</mn></msup><annotation encoding="application/x-tex">r^2</annotation></semantics></math>；</li>
+<li>曲线有尖点要分段；</li>
+<li>参数范围要对应所需弧段；</li>
+<li>若曲线重复走过，积分会按次数累计长度。</li>
+</ul></li>
+<li>▲
+弧长与面积不同：弧长是“<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo>∫</mo><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">\int ds</annotation></semantics></math>”，面积是“<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo>∫</mo><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int y\,dx</annotation></semantics></math>”或“<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo>∫</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\int x\,dy</annotation></semantics></math>”。</li>
+</ul>
+<h4 id="旋转曲面的侧面积数一数二">（2）旋转曲面的侧面积（数一/数二）</h4>
+<ul>
+<li><strong>绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴</strong>：曲线
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=f(x)\ge0</annotation></semantics></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le x\le b</annotation></semantics></math>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>y</mi><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S=2\pi\int_a^b y\sqrt{1+(y&#39;)^2}\,dx.</annotation></semantics></math></li>
+<li><strong>参数方程</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><msqrt><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S=2\pi\int_\alpha^\beta |y(t)|\sqrt{(x&#39;)^2+(y&#39;)^2}\,dt.</annotation></semantics></math></li>
+<li><strong>极坐标</strong>（绕极轴/x 轴）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><msubsup><mo>∫</mo><mi>α</mi><mi>β</mi></msubsup><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="prefix">|</mo><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>r</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S=2\pi\int_\alpha^\beta |r(\theta)\sin\theta|\sqrt{r^2+(r&#39;)^2}\,d\theta.</annotation></semantics></math></li>
+<li><strong>绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴</strong>：用半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math>
+代替
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|y|</annotation></semantics></math>；
+参数式为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>π</mi><mo>∫</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">2\pi\int|x(t)|\,ds</annotation></semantics></math>；
+极坐标用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>r</mi><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|r\cos\theta|</annotation></semantics></math>。</li>
+<li><strong>几何意义</strong>：曲线微元
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math>
+绕轴旋转得到“细圆环带”，面积微元
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">半径</mtext><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">dS=2\pi(\text{半径})\,ds.</annotation></semantics></math></li>
+<li><strong>注意</strong>：
+<ul>
+<li>是<strong>曲线的旋转曲面侧面积</strong>，不是旋转体体积；</li>
+<li>不要漏
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>
+和
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math>；</li>
+<li>半径是到轴的距离，取绝对值；</li>
+<li>曲线与轴相交时，曲面可能自交/重叠，需按实际曲面分段；</li>
+<li>若曲线在轴下方，半径取
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|y|</annotation></semantics></math>。</li>
+</ul></li>
+<li>▲ 旋转曲面侧面积公式一定带
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msqrt><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{1+(y&#39;)^2}</annotation></semantics></math>
+或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math>；体积公式一般不带根号。</li>
+<li><strong>常见结果</strong>：
+<ul>
+<li>球面（半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>）：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>S</mi><mo>=</mo><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S=4\pi R^2</annotation></semantics></math>；</li>
+<li>圆柱侧面（半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>、高
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>）：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>R</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">S=2\pi Rh</annotation></semantics></math>；</li>
+<li>圆锥侧面（底半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>、母线
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>）：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>S</mi><mo>=</mo><mi>π</mi><mi>R</mi><mi>l</mi></mrow><annotation encoding="application/x-tex">S=\pi Rl</annotation></semantics></math>。</li>
+</ul></li>
+</ul>
+<h3 id="函数平均值形心与古鲁金定理">4.4
+函数平均值、形心与古鲁金定理</h3>
+<h4 id="函数平均值">（1）函数平均值</h4>
+<ul>
+<li>若
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+在
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+上连续（或可积），其平均值为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>f</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar f=\frac{1}{b-a}\int_a^b f(x)\,dx.</annotation></semantics></math></li>
+<li><strong>几何意义</strong>：曲边梯形面积等于“等面积矩形”的面积；矩形高为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>f</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar f</annotation></semantics></math>。</li>
+<li><strong>积分中值定理</strong>：若
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+连续，则存在
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\xi\in[a,b]</annotation></semantics></math>，使
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>f</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar f=f(\xi).</annotation></semantics></math></li>
+<li><strong>注意</strong>：
+<ul>
+<li>平均值是“积分除以区间长度”，不是“积分”本身；</li>
+<li>区间长度不能漏；</li>
+<li>平均值不一定等于某点的函数值（连续时才一定）；</li>
+<li>几何/物理中的“平均”要与题目的定义区分。</li>
+</ul></li>
+<li>▲ 平均值公式只适用于有限区间。</li>
+</ul>
+<h4 id="平面图形的形心">（2）平面图形的形心</h4>
+<ul>
+<li><strong>曲边梯形</strong>：区域
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>a</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>b</mi><mo>,</mo><mspace width="0.222em"></mspace><mn>0</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">D=\{(x,y)\mid a\le x\le b,\ 0\le y\le f(x)\},\quad f(x)\ge0.</annotation></semantics></math>
+面积为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\int_a^b f(x)\,dx.</annotation></semantics></math>
+形心坐标为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>A</mi></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>x</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\bar x=\frac1A\int_a^b x f(x)\,dx,</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>A</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msup><mi>f</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar y=\frac1{2A}\int_a^b f^2(x)\,dx.</annotation></semantics></math></li>
+<li><strong>两曲线之间</strong>：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0\le g(x)\le f(x)</annotation></semantics></math>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A=\int_a^b[f(x)-g(x)]\,dx,</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>A</mi></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>x</mi><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\bar x=\frac1A\int_a^b x[f(x)-g(x)]\,dx,</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>A</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msup><mi>f</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar y=\frac1{2A}\int_a^b\big[f^2(x)-g^2(x)\big]\,dx.</annotation></semantics></math></li>
+<li><strong>平面曲线（均匀细线）</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mrow><msub><mo>∫</mo><mi>L</mi></msub><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><mrow><msub><mo>∫</mo><mi>L</mi></msub><mi>d</mi><mi>s</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mrow><msub><mo>∫</mo><mi>L</mi></msub><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><mrow><msub><mo>∫</mo><mi>L</mi></msub><mi>d</mi><mi>s</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\bar x=\frac{\int_L x\,ds}{\int_L ds},\qquad
+\bar y=\frac{\int_L y\,ds}{\int_L ds}.</annotation></semantics></math></li>
+<li><strong>说明</strong>：
+<ul>
+<li>形心只与几何形状有关；均匀薄片的质心与形心重合；</li>
+<li>若区域关于
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴对称，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar x=0</annotation></semantics></math>；关于
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴对称，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar y=0</annotation></semantics></math>；</li>
+<li>组合图形可用“面积加权平均”；</li>
+<li>若要求质心且密度不均匀，需要更多信息；一维杆可用线密度。</li>
+</ul></li>
+<li><strong>对称性</strong>：
+<ul>
+<li>半圆（半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>）的形心到直径距离为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mstyle displaystyle="true"><mfrac><mrow><mn>4</mn><mi>R</mi></mrow><mrow><mn>3</mn><mi>π</mi></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{4R}{3\pi}</annotation></semantics></math>；</li>
+<li>半圆弧的形心到直径距离为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mi>R</mi></mrow><mi>π</mi></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{2R}{\pi}</annotation></semantics></math>。</li>
+</ul></li>
+<li>▲ 形心公式中的
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math>
+含
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>，因为竖直方向是三角形面积；不要漏。</li>
+</ul>
+<h4 id="古鲁金定理pappusguldinus-定理">（3）古鲁金定理（Pappus–Guldinus
+定理，★）</h4>
+<ul>
+<li><strong>第一定理（侧面积）</strong>：平面曲线（弧长
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>ℓ</mi><annotation encoding="application/x-tex">\ell</annotation></semantics></math>）绕一条除端点外不与曲线相交的轴旋转一周，所得旋转曲面面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>d</mi><mi>ℓ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">S=2\pi d\ell,</annotation></semantics></math>
+其中
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+是曲线形心到旋转轴的距离。</li>
+<li><strong>第二定理（体积）</strong>：平面区域
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>（面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>）绕一条不穿过其内部的轴旋转一周，所得旋转体体积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>d</mi><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V=2\pi dA,</annotation></semantics></math>
+其中
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+是区域形心到旋转轴的距离。</li>
+<li><strong>条件</strong>：
+<ul>
+<li>轴与曲线/区域在同一平面内；</li>
+<li>轴不穿过区域内部（对体积）；对曲线，轴除端点外不与曲线相交；</li>
+<li>区域完全位于轴的一侧；</li>
+<li>旋转过程不产生重叠。</li>
+</ul></li>
+<li><strong>用途</strong>：
+<ul>
+<li>已知形心时，快速求旋转体体积/曲面面积；</li>
+<li>求环面（圆环）的体积和表面积；</li>
+<li>检验积分结果。</li>
+</ul></li>
+<li><strong>例：环面</strong>：半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+的圆，圆心到旋转轴距离
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">R&gt;r</annotation></semantics></math>。
+<ul>
+<li>圆面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A=\pi r^2</annotation></semantics></math>，形心距离
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">d=R</annotation></semantics></math>；</li>
+<li>环面体积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>R</mi><mo>⋅</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>π</mi><mn>2</mn></msup><mi>R</mi><msup><mi>r</mi><mn>2</mn></msup><mo>;</mo></mrow><annotation encoding="application/x-tex">V=2\pi R\cdot\pi r^2=2\pi^2Rr^2;</annotation></semantics></math></li>
+<li>圆周长
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">L=2\pi r</annotation></semantics></math>，形心距离
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">d=R</annotation></semantics></math>；</li>
+<li>环面面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>R</mi><mo>⋅</mo><mn>2</mn><mi>π</mi><mi>r</mi><mo>=</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>R</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S=2\pi R\cdot2\pi r=4\pi^2Rr.</annotation></semantics></math></li>
+</ul></li>
+<li><strong>例：球</strong>：半径
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+的半圆绕直径旋转。
+<ul>
+<li>半圆面积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac12\pi R^2</annotation></semantics></math>，形心到直径距离
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mfrac><mrow><mn>4</mn><mi>R</mi></mrow><mrow><mn>3</mn><mi>π</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{4R}{3\pi}</annotation></semantics></math>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo>⋅</mo><mfrac><mrow><mn>4</mn><mi>R</mi></mrow><mrow><mn>3</mn><mi>π</mi></mrow></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>R</mi><mn>3</mn></msup><mo>;</mo></mrow><annotation encoding="application/x-tex">V=2\pi\cdot\frac{4R}{3\pi}\cdot\frac12\pi R^2=\frac43\pi R^3;</annotation></semantics></math></li>
+<li>半圆弧长
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>π</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">\pi R</annotation></semantics></math>，形心到直径距离
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mfrac><mrow><mn>2</mn><mi>R</mi></mrow><mi>π</mi></mfrac><annotation encoding="application/x-tex">\frac{2R}{\pi}</annotation></semantics></math>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo>⋅</mo><mfrac><mrow><mn>2</mn><mi>R</mi></mrow><mi>π</mi></mfrac><mo>⋅</mo><mi>π</mi><mi>R</mi><mo>=</mo><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">S=2\pi\cdot\frac{2R}{\pi}\cdot\pi R=4\pi R^2.</annotation></semantics></math></li>
+</ul></li>
+<li>▲
+古鲁金定理不能用于“轴穿过区域内部”的旋转；否则会重复计数或重叠。</li>
+<li>▲ 第一定理是面积，第二定理是体积；不要记反。</li>
+</ul>
+<h3 id="物理应用补充">4.5 物理应用补充</h3>
+<h4 id="抽水做功高频">（1）抽水做功（★高频）</h4>
+<ul>
+<li><strong>模型</strong>：容器内盛液体，液面到容器底部高度为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>，将液体抽到容器顶部（或更高）。</li>
+<li><strong>坐标</strong>：取竖直
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴，底部
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>，顶部
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">y=H</annotation></semantics></math>；<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(y)</annotation></semantics></math>
+为高度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+处的水平截面积。</li>
+<li><strong>取微元</strong>：高度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+到
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>+</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">y+dy</annotation></semantics></math>
+的薄层，体积
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">A(y)\,dy</annotation></semantics></math>，重量
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>ρ</mi><mi>g</mi><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\rho gA(y)\,dy</annotation></semantics></math>。</li>
+<li><strong>提升距离</strong>：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>H</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">H-y</annotation></semantics></math>（抽到顶部）；若抽到顶部以上高度
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>，距离为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>H</mi><mo>+</mo><mi>K</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">H+K-y</annotation></semantics></math>。</li>
+<li><strong>功</strong>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><msubsup><mo>∫</mo><mn>0</mn><mi>H</mi></msubsup><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">W=\rho g\int_0^H A(y)(H-y)\,dy.</annotation></semantics></math>
+若初始液面高为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>h</mi><mo>≤</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">h\le H</annotation></semantics></math>，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><msubsup><mo>∫</mo><mn>0</mn><mi>h</mi></msubsup><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">W=\rho g\int_0^h A(y)(H-y)\,dy.</annotation></semantics></math></li>
+<li><strong>注意</strong>：
+<ul>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(y)</annotation></semantics></math>
+是水平截面积，随容器形状变化；</li>
+<li>抽水与“变力做功”本质相同：重量 × 提升距离；</li>
+<li>若抽到容器口以上，距离要加高；</li>
+<li>若只抽一部分，积分上限按实际液面；</li>
+<li>单位统一。</li>
+</ul></li>
+<li>▲ 不要把提升距离写成
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>，要写“该薄层到出口的距离”。</li>
+</ul>
+<h4 id="变力做功与弹簧">（2）变力做功与弹簧</h4>
+<ul>
+<li>弹簧：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">F(x)=kx</annotation></semantics></math>；
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>x</mi><mn>0</mn></msub></msubsup><mi>k</mi><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msubsup><mi>x</mi><mn>0</mn><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">W=\int_0^{x_0}kx\,dx=\frac12kx_0^2.</annotation></semantics></math></li>
+<li>从
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>
+到
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">W=\frac12k(x_2^2-x_1^2).</annotation></semantics></math></li>
+<li>变力沿直线：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">W=\int_a^b F(x)\,dx.</annotation></semantics></math></li>
+<li><strong>注意</strong>：
+<ul>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+是劲度系数；</li>
+<li>若题目给“伸长量”，直接用；</li>
+<li>若给“弹簧原长/现长”，先求伸长量；</li>
+<li>克服弹簧力做功为正，弹簧弹力做功为负。</li>
+</ul></li>
+<li>▲ 变力做功不要用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(b-a)</annotation></semantics></math>。</li>
+</ul>
+<h4 id="静水压力与引力补充">（3）静水压力与引力补充</h4>
+<ul>
+<li><strong>静水压力</strong>：
+<ul>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>p</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">p=\rho gh</annotation></semantics></math>；</li>
+<li>垂直板：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>h</mi><mspace width="0.167em"></mspace><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">F=\rho g\int_a^b h\,w(h)\,dh</annotation></semantics></math>；</li>
+<li>倾斜板：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo>=</mo><mo>∫</mo><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">F=\int\rho gh\,dA</annotation></semantics></math>，方向垂直于板面；</li>
+<li>若求水平/竖直分力，再分解。</li>
+</ul></li>
+<li><strong>引力</strong>：
+<ul>
+<li>质点与细杆：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mi>G</mi><mi>m</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>m</mi><mi>/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">dF=Gm\,dm/r^2</annotation></semantics></math>；</li>
+<li>共线杆（质点
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+在原点，杆在
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>L</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">x\in[a,a+L]</annotation></semantics></math>）：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mi>m</mi><mi>M</mi></mrow><mrow><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>;</mo></mrow><annotation encoding="application/x-tex">F=\frac{GmM}{a(a+L)};</annotation></semantics></math></li>
+<li>非共线/弯曲物体：先分解，利用对称性。</li>
+</ul></li>
+<li><strong>注意</strong>：
+<ul>
+<li>深度从水面竖直量；</li>
+<li>引力是矢量；</li>
+<li>质量微元要写对（线密度、面密度、体密度）；</li>
+<li>对称性可消去某些方向的分量。</li>
+</ul></li>
+<li>▲ 水压力是“压强 × 面积”，不是“压强 ×
+长度”；引力不能直接加标量。</li>
+</ul>
+<h3 id="经济应用数三">4.6 经济应用（数三，★）</h3>
+<blockquote>
+<p>同济第六章不含经济应用；以下为张宇30讲第12讲的经济应用补充，仅数学三要求。</p>
+</blockquote>
+<h4 id="由边际函数求总量">（1）由边际函数求总量</h4>
+<ul>
+<li>若边际成本为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>C</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C&#39;(Q)</annotation></semantics></math>，固定成本为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">C(0)=C_0</annotation></semantics></math>，则总成本
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>C</mi><mn>0</mn></msub><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mi>Q</mi></msubsup><msup><mi>C</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">C(Q)=C_0+\int_0^Q C&#39;(t)\,dt.</annotation></semantics></math></li>
+<li>若边际收益为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>R</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R&#39;(Q)</annotation></semantics></math>，且
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R(0)=0</annotation></semantics></math>，则总收益
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>Q</mi></msubsup><msup><mi>R</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">R(Q)=\int_0^Q R&#39;(t)\,dt.</annotation></semantics></math></li>
+<li>利润
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">L(Q)=R(Q)-C(Q).</annotation></semantics></math></li>
+<li>若已知边际利润
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msup><mi>L</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L&#39;(Q)</annotation></semantics></math>，则
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mi>Q</mi></msubsup><msup><mi>L</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">L(Q)=L(0)+\int_0^Q L&#39;(t)\,dt.</annotation></semantics></math></li>
+<li><strong>注意</strong>：
+<ul>
+<li>固定成本要加；</li>
+<li>积分下限通常为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>；</li>
+<li>变量
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+表示产量/销量；</li>
+<li>边际量是导数，总量是积分；两者相差一个常数，由初始条件确定。</li>
+</ul></li>
+<li>▲ 不要把固定成本漏掉；不要把边际成本直接当成总成本。</li>
+</ul>
+<h4 id="消费者剩余与生产者剩余">（2）消费者剩余与生产者剩余</h4>
+<ul>
+<li>设需求函数
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>P</mi><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P=D(Q)</annotation></semantics></math>，供给函数
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>P</mi><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P=S(Q)</annotation></semantics></math>；均衡点为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mn>0</mn></msub><mo>,</mo><msub><mi>P</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Q_0,P_0)</annotation></semantics></math>，满足
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">D(Q_0)=S(Q_0)=P_0.</annotation></semantics></math></li>
+<li><strong>消费者剩余</strong>：消费者愿意支付的总量减去实际支付：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mi>S</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>Q</mi><mn>0</mn></msub></msubsup><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>Q</mi><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><msub><mi>Q</mi><mn>0</mn></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>Q</mi><mn>0</mn></msub></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>Q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">CS=\int_0^{Q_0}D(Q)\,dQ-P_0Q_0
+=\int_0^{Q_0}\big[D(Q)-P_0\big]\,dQ.</annotation></semantics></math></li>
+<li><strong>生产者剩余</strong>：实际收入减去愿意接受的最低总量：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mi>S</mi><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><msub><mi>Q</mi><mn>0</mn></msub><mo>−</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>Q</mi><mn>0</mn></msub></msubsup><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>Q</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>Q</mi><mn>0</mn></msub></msubsup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>P</mi><mn>0</mn></msub><mo>−</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>Q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">PS=P_0Q_0-\int_0^{Q_0}S(Q)\,dQ
+=\int_0^{Q_0}\big[P_0-S(Q)\big]\,dQ.</annotation></semantics></math></li>
+<li><strong>几何意义</strong>：
+<ul>
+<li>消费者剩余是需求曲线下方、价格线上方、从
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+到
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>
+的面积；</li>
+<li>生产者剩余是价格线下方、供给曲线上方、从
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+到
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>
+的面积。</li>
+</ul></li>
+<li><strong>注意</strong>：
+<ul>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(Q)</annotation></semantics></math>
+通常是递减的，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(Q)</annotation></semantics></math>
+通常是递增的；</li>
+<li>积分变量是数量
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>，不是价格
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>；</li>
+<li>若需求/供给以
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q=f(P)</annotation></semantics></math>
+给出，要先转换为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+关于
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+的函数，或改用对
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+积分；</li>
+<li>均衡点要先求。</li>
+</ul></li>
+<li>▲ 消费者剩余和生产者剩余的积分上下限都是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math>，不是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>P</mi><mn>0</mn></msub><annotation encoding="application/x-tex">P_0</annotation></semantics></math>；价格线是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">P=P_0</annotation></semantics></math>。</li>
+</ul>
+<h4 id="经济应用的其他结论">（3）经济应用的其他结论</h4>
+<ul>
+<li>总收益、总成本、总利润之间的关系：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">L(Q)=R(Q)-C(Q).</annotation></semantics></math></li>
+<li>边际成本、边际收益、边际利润：
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>C</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>R</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>L</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>Q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">C&#39;(Q),\quad R&#39;(Q),\quad L&#39;(Q).</annotation></semantics></math></li>
+<li>若给出固定成本
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>
+和边际成本，先积分再加
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math>。</li>
+<li>若给出“边际函数”要求“总量函数”，用 N-L 公式。</li>
+<li><strong>注意</strong>：经济应用只出现在部分版本/数三；数一、数二以教材第六章为主。</li>
+</ul>
+<h3 id="常用结论与易错点">4.7 常用结论与易错点（▲）</h3>
+<ul>
+<li>面积、体积、弧长、侧面积都是正量；积分结果可能因方向出现负号，几何量要取绝对值。</li>
+<li>面积用
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>f</mi><mo>−</mo><mi>g</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|f-g|</annotation></semantics></math>；体积用半径平方差，注意外半径在内半径之上。</li>
+<li>旋转体绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+轴：圆盘/垫片，半径是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>；绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴：半径是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>。</li>
+<li>柱壳法绕
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+轴：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>x</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dV=2\pi x f(x)dx</annotation></semantics></math>；不要漏
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>。</li>
+<li>绕任意直线旋转：半径是到轴的距离；轴穿过区域要分段。</li>
+<li>平行截面体积：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math>
+是截面积，不是表面积。</li>
+<li>弧长：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">ds=\sqrt{dx^2+dy^2}</annotation></semantics></math>；参数式、极坐标公式不要混。</li>
+<li>旋转曲面侧面积：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">半径</mtext><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">dS=2\pi(\text{半径})ds</annotation></semantics></math>；不要与体积公式混。</li>
+<li>平均值：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mover><mi>f</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo>∫</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">\bar f=\frac1{b-a}\int f</annotation></semantics></math>；不要漏除以区间长度。</li>
+<li>形心：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mover><mi>y</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar y</annotation></semantics></math>
+是“三角形面积”的平均，含
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>；形心在对称轴上时可简化。</li>
+<li>古鲁金定理：轴不穿过区域内部；第一定理面积、第二定理体积。</li>
+<li>变力做功：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>W</mi><mo>=</mo><mo>∫</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">W=\int F(x)dx</annotation></semantics></math>；抽水做功：重量
+× 提升距离。</li>
+<li>水压力：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>p</mi><mo>=</mo><mi>ρ</mi><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">p=\rho gh</annotation></semantics></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mi>p</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">dF=p\,dA</annotation></semantics></math>；深度从水面量。</li>
+<li>引力：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>F</mi><mo>=</mo><mi>G</mi><mi>m</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>m</mi><mi>/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">dF=Gm\,dm/r^2</annotation></semantics></math>；引力是矢量，注意分解。</li>
+<li>经济应用：固定成本要加；消费者剩余、生产者剩余积分变量是
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>。</li>
+<li>先画图、定限、分段，再积分；最后用量纲、对称性、特殊情形检查。</li>
+</ul>
+<hr>
+<h2 id="附定积分应用题的解题流程与复习顺序">附：定积分应用题的解题流程与复习顺序</h2>
+<h3 id="解题流程">1. 解题流程</h3>
+<ol type="1">
+<li><strong>读题画图</strong>：确定区域、曲线、旋转轴、容器、闸门、细杆等。</li>
+<li><strong>选变量</strong>：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>；选使边界简单、分段少的方向。</li>
+<li><strong>找微元</strong>：
+<ul>
+<li>面积：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">上</mtext><mo>−</mo><mtext mathvariant="normal">下</mtext><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dA=(\text{上}-\text{下})dx</annotation></semantics></math>
+或
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">右</mtext><mo>−</mo><mtext mathvariant="normal">左</mtext><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">(\text{右}-\text{左})dy</annotation></semantics></math>；</li>
+<li>体积：圆盘、垫片、柱壳或截面面积；</li>
+<li>弧长：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math>；</li>
+<li>侧面积：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">2\pi r\,ds</annotation></semantics></math>；</li>
+<li>功：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">F(x)dx</annotation></semantics></math>；</li>
+<li>水压力：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>ρ</mi><mi>g</mi><mi>h</mi><mspace width="0.167em"></mspace><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mi>d</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\rho gh\,w(h)dh</annotation></semantics></math>；</li>
+<li>引力：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>G</mi><mi>m</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>m</mi><mi>/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Gm\,dm/r^2</annotation></semantics></math>。</li>
+</ul></li>
+<li><strong>定积分限</strong>：交点、边界、深度范围、参数范围。</li>
+<li><strong>积分计算</strong>：注意分段、绝对值、对称性。</li>
+<li><strong>检查</strong>：
+<ul>
+<li>量纲；</li>
+<li>正负；</li>
+<li>特殊情况（常数、对称、退化）；</li>
+<li>与已知几何体体积/面积比较；</li>
+<li>是否漏掉
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac12</annotation></semantics></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math>。</li>
+</ul></li>
+<li><strong>经济应用题</strong>：先求均衡点，再写消费者/生产者剩余；边际函数积分记得加固定成本/初值。</li>
+</ol>
+<h3 id="复习顺序建议">2. 复习顺序建议</h3>
+<ol type="1">
+<li>先理解元素法：分割、近似、求和、取极限；</li>
+<li>熟练掌握直角坐标面积、圆盘/垫片体积、直角坐标弧长；</li>
+<li>再练参数方程、极坐标下的面积和弧长；</li>
+<li>学平行截面体积；</li>
+<li>学物理应用：变力做功、水压力、引力；</li>
+<li>学30讲补充：柱壳法、绕任意直线旋转、旋转曲面侧面积、平均值、形心、古鲁金定理、抽水做功；</li>
+<li>数三同学再学经济应用：边际总量、消费者剩余、生产者剩余；</li>
+<li>最后刷第4.7节易错点和综合题。</li>
+</ol>
+<link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/markmap-toolbar@0.18.10/dist/style.css"><script src="https://fastly.jsdelivr.net/npm/d3@7"></script><script src="https://fastly.jsdelivr.net/npm/markmap-view@0.18.10"></script><script src="https://fastly.jsdelivr.net/npm/markmap-toolbar@0.18.10"></script>
+<link rel="stylesheet" href="/css/markmap.css">
+
+<script src="/js/markmap.js"></script>
+</div><div class="tags"></div><div class="post-nav"><a class="pre" href="/2026/12/24/%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/">微分方程</a><a class="next" href="/2026/12/24/%E5%AE%9A%E7%A7%AF%E5%88%86_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/">定积分</a></div></div></div></div><div class="pure-u-1-4 hidden_mid_and_down"><div id="sidebar"><div class="widget"><div class="search-form"><input id="local-search-input" placeholder="Search" type="text" name="q" results="0"/><div id="local-search-result"></div></div></div><div class="widget"><div class="author-info"><a class="info-avatar" href="/about/" title="关于"><img class="nofancybox" src="/img/avatar.png"/></a><p>事物发展的道路是曲折的，前途是光明的</p><a class="info-icon" href="https://github.com/Yanwei-Xu" title="Github" target="_blank" style="margin-inline:5px"> <i class="fa fa-github-square" style="margin-inline:5px"></i></a></div></div><div class="widget"><div class="widget-title"><i class="fa fa-folder-o"> 分类</i></div><ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/technology/">technology</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%80%BB%E7%BB%93/">总结</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%95%B0%E5%AD%A6/">数学</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%8B%B1%E8%AF%AD/">英语</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-file-o"> 最近文章</i></div><ul class="post-list"><li class="post-list-item"><a class="post-list-link" href="/2026/12/24/%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/">微分方程</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/24/%E5%AE%9A%E7%A7%AF%E5%88%86%E7%9A%84%E5%BA%94%E7%94%A8_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/">定积分的应用</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/24/%E5%AE%9A%E7%A7%AF%E5%88%86_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/">定积分</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/24/%E4%B8%8D%E5%AE%9A%E7%A7%AF%E5%88%86_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/">不定积分</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/24/%E5%BE%AE%E5%88%86%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8E%E5%AF%BC%E6%95%B0%E5%BA%94%E7%94%A8_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/">微分中值定理与导数应用</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/24/%E5%87%BD%E6%95%B0%E4%B8%8E%E6%9E%81%E9%99%90_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE_LaTeX/">函数与极限</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/15/%E5%AF%BC%E6%95%B0%E4%B8%8E%E5%BE%AE%E5%88%86_%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE_LaTeX/">导数与微分</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/11/14/%E5%8F%82%E6%95%B0%E5%AD%A6%E7%B1%BB%E7%AB%9E%E8%B5%9B%E6%9C%89%E6%84%9F/">参数学类竞赛有感</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/09/29/Codex%E4%B8%8B%E8%BD%BD%E5%8F%8A%E9%85%8D%E7%BD%AEDeepSeek%E6%A8%A1%E5%9E%8B%E6%95%99%E7%A8%8B/">Codex下载及配置DeepSeek模型教程</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/09/08/%E5%81%87%E6%9C%9F%E8%A7%84%E5%88%92/">假期规划</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-external-link"> 友情链接</i></div><ul></ul><a href="https://www.nite07.com/" title="Nite07的小窝" target="_blank">Nite07的小窝</a><ul></ul><a target="_blank"></a><ul></ul><a target="_blank"></a></div></div></div><div class="pure-u-1 pure-u-md-3-4"><div id="footer">Copyright © 2026 <a href="/." rel="nofollow">Ywaein.</a> Powered by<a rel="nofollow" target="_blank" href="https://hexo.io"> Hexo.</a><a rel="nofollow" target="_blank" href="https://github.com/tufu9441/maupassant-hexo"> Theme</a> by<a rel="nofollow" target="_blank" href="https://github.com/pagecho"> Cho.</a></div></div></div><script type="text/javascript" src="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.js" async></script><script type="text/javascript" src="/js/fancybox.js?v=1.0.0" async></script><link rel="stylesheet" type="text/css" href="https://unpkg.com/@fancyapps/fancybox/dist/jquery.fancybox.min.css"><link rel="stylesheet" type="text/css" href="/css/search.css?v=1.0.0"><script type="text/javascript" src="/js/search.js?v=1.0.0"></script><script>var search_path = 'search.xml';
+if (search_path.length == 0) {
+  search_path = 'search.xml';
+}
+var path = '/' + search_path;
+searchFunc(path, 'local-search-input', 'local-search-result');
+</script><script type="text/javascript" src="/js/copycode.js?v=1.0.0" successtext="复制成功！"></script><link rel="stylesheet" type="text/css" href="/css/copycode.css?v=1.0.0"><script type="text/x-mathjax-config">MathJax.Hub.Config({
+  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}
+  });
+</script><script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML" async></script><script type="text/javascript" src="/js/codeblock-resizer.js?v=1.0.0"></script><script type="text/javascript" src="/js/smartresize.js?v=1.0.0"></script></div></body></html>
